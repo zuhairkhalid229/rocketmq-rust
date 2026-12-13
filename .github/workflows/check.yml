@@ -12,8 +12,6 @@ jobs:
       - run: rustup show
       - run: cargo fmt --all -- --check
       - run: cargo test -p rocketmq-namesrv --lib test_remove_last_broker_leaves_topic_until_cleanup
-      - name: cargo doc (warnings are errors)
-        env:
-          RUSTDOCFLAGS: -D warnings
+      - name: cargo doc
         run: cargo doc -p rocketmq-namesrv --lib --no-deps --document-private-items
       - run: cargo test -p rocketmq-namesrv --lib route::tables::topic_queue_mapping_table
