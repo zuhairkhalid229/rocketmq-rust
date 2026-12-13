@@ -1,0 +1,19 @@
+name: check
+on: push
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: zuhairkhalid229/rocketmq-rust
+          ref: doc/14359-topic-mapping-empty-entries
+      - run: git log -1 --format='%H %s'
+      - run: rustup show
+      - run: cargo fmt --all -- --check
+      - run: cargo test -p rocketmq-namesrv --lib test_remove_last_broker_leaves_topic_until_cleanup
+      - name: cargo doc (warnings are errors)
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc -p rocketmq-namesrv --lib --no-deps --document-private-items
+      - run: cargo test -p rocketmq-namesrv --lib route::tables::topic_queue_mapping_table
